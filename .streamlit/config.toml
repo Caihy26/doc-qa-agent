@@ -1,0 +1,17 @@
+[browser]
+# 不向 Streamlit 上报使用统计
+gatherUsageStats = false
+
+[server]
+port = 8501
+# 关键：headless 模式会跳过首次运行的 "Email:" 交互提示，
+# 否则双击 bat 后会卡在 cmd 窗口里等你输入邮箱，看起来像卡死。
+headless = true
+# 只监听本机，避免把 demo 暴露到公网（默认 0.0.0.0 会同网段/公网可访问）
+address = "127.0.0.1"
+# 上传大小上限，默认 200MB 够用
+maxUploadSize = 200
+
+[theme]
+base = "light"
+primaryColor = "#2E5C9A"

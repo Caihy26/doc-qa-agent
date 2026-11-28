@@ -1,0 +1,25 @@
+# 环境与密钥
+.env
+*.env.local
+
+# 本地笔记与实验记录（不随仓库发布）
+docs/
+
+# 索引与上传文件（体积大、可重建，不要提交）
+index/
+data/uploads/
+data/sample.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# 系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

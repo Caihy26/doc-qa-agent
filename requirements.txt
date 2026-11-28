@@ -1,0 +1,21 @@
+# 核心（离线可跑，只依赖 numpy）
+numpy>=1.24
+
+# 文档解析
+python-docx>=1.1.0        # 读 .docx
+pypdf>=4.0                # 读 .pdf
+
+# Web 服务 / 前端
+fastapi>=0.110
+uvicorn[standard]>=0.29
+streamlit>=1.35
+python-multipart>=0.0.9   # FastAPI 的 /upload 接口（File 上传）必需
+
+# 向量库（装了自动用 Chroma，没装自动退回内置 numpy 检索）
+chromadb>=1.0
+
+# ⚠ 这一行必须有，别删：
+# chromadb 依赖的 opentelemetry-proto 会把 protobuf 拉到 7.x，
+# 而 streamlit 要求 protobuf<7 —— 装完 chromadb 后网页会直接起不来。
+# 钉在 6.x 两者都能跑（实测 streamlit 1.51 + chromadb 1.5.9 + protobuf 6.33.6）。
+protobuf>=5,<7
